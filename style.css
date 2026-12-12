@@ -1,0 +1,36 @@
+    :root { --bg:#070b1a; --text:#f0f4ff; --muted:#93a0c4; --a:#22d3ee; --b:#a855f7; --border:rgba(255,255,255,.12); }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Segoe UI",system-ui,sans-serif; background:var(--bg); color:var(--text); min-height:100vh; display:grid; place-items:center; padding:24px 16px; overflow:hidden; position:relative; text-align:center; }
+    @keyframes fadeUp { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:none} }
+    @keyframes gradientMove { 0%{background-position:0% 50%} 50%{background-position:100% 50%} 100%{background-position:0% 50%} }
+    @keyframes orbit { to{transform:rotate(360deg)} }
+    @keyframes shine { 0%{left:-100%} 100%{left:150%} }
+    @keyframes blink { 50%{opacity:0} }
+    @keyframes rise { from{transform:translateY(0);opacity:.7} to{transform:translateY(-110vh);opacity:0} }
+    .particles span { position:fixed; bottom:-20px; width:6px; height:6px; border-radius:50%; background:rgba(34,211,238,.6); animation:rise linear infinite; z-index:0; }
+    .wrap { position:relative; z-index:1; animation:fadeUp .8s ease both; max-width:640px; }
+    .logo-wrap { position:relative; width:120px; height:120px; margin:0 auto 28px; }
+    .ring { position:absolute; inset:0; border-radius:50%; border:2px dashed rgba(34,211,238,.4); animation:orbit 12s linear infinite; }
+    .ring.r2 { inset:14px; border-style:solid; border-color:rgba(168,85,247,.45); animation-duration:8s; animation-direction:reverse; }
+    .core { position:absolute; inset:30px; border-radius:50%; background:linear-gradient(135deg,var(--a),var(--b)); box-shadow:0 0 50px rgba(34,211,238,.45); }
+    .eyebrow { display:inline-block; font-size:.8rem; letter-spacing:3px; text-transform:uppercase; color:var(--a); border:1px solid rgba(34,211,238,.35); padding:6px 14px; border-radius:999px; }
+    h1 { font-size:clamp(2.4rem,7vw,4rem); margin:18px 0 10px; background:linear-gradient(90deg,var(--a),var(--b),var(--a)); background-size:200% 200%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gradientMove 6s ease infinite; }
+    .sub { color:var(--muted); line-height:1.7; max-width:480px; margin:0 auto 30px; }
+    .timer { display:flex; gap:14px; justify-content:center; flex-wrap:wrap; margin-bottom:34px; }
+    .unit { min-width:92px; padding:18px 10px; border-radius:20px; background:rgba(255,255,255,.04); border:1px solid var(--border); backdrop-filter:blur(10px); transition:transform .3s, border-color .3s; }
+    .unit:hover { transform:translateY(-6px); border-color:var(--a); }
+    .unit b { display:block; font-size:2.2rem; font-variant-numeric:tabular-nums; }
+    .unit small { color:var(--muted); font-size:.75rem; text-transform:uppercase; letter-spacing:1px; }
+    .form { display:flex; gap:10px; max-width:460px; margin:0 auto; padding:6px; border-radius:999px; background:rgba(255,255,255,.05); border:1px solid var(--border); transition:box-shadow .3s; }
+    .form:focus-within { box-shadow:0 0 0 4px rgba(34,211,238,.18); }
+    .form input { flex:1; min-width:0; background:none; border:none; outline:none; color:var(--text); padding:12px 18px; font:inherit; }
+    .btn { position:relative; overflow:hidden; border:none; cursor:pointer; padding:0 24px; border-radius:999px; color:#fff; font:inherit; font-weight:600; background:linear-gradient(135deg,var(--a),var(--b)); transition:transform .2s, box-shadow .2s; }
+    .btn::after { content:""; position:absolute; top:0; left:-100%; width:50%; height:100%; background:linear-gradient(120deg,transparent,rgba(255,255,255,.4),transparent); }
+    .btn:hover { transform:translateY(-2px); box-shadow:0 12px 26px rgba(34,211,238,.35); }
+    .btn:hover::after { animation:shine .8s; }
+    .msg { margin-top:14px; min-height:1.2em; color:var(--muted); font-size:.9rem; }
+    .cursor { display:inline-block; width:2px; height:1em; background:var(--a); margin-left:4px; vertical-align:-2px; animation:blink 1s steps(1) infinite; }
+    .socials { margin-top:36px; display:flex; gap:12px; justify-content:center; }
+    .socials a { width:44px; height:44px; border-radius:50%; display:grid; place-items:center; color:var(--text); text-decoration:none; border:1px solid var(--border); transition:.3s; font-weight:700; }
+    .socials a:hover { background:linear-gradient(135deg,var(--a),var(--b)); transform:translateY(-4px); border-color:transparent; }
+  
